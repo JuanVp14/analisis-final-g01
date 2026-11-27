@@ -1,0 +1,10 @@
+@startuml
+' Generado por spec2code. Es una PROPUESTA del pipeline: audítala contra la spec.
+title CU-03 Consultar datos de personaje
+actor "Jugador" as P1
+participant "Personaje" as P2
+
+P1 -> P2 : Solicita datos del personaje con identificador X.
+P2 -> P1 : Devuelve identificador, nombre, clase, nivel, experiencia, vida, ataque y defensa.
+P2 -> P1 : Muestra los datos al jugador.
+@enduml

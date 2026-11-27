@@ -1,0 +1,12 @@
+@startuml
+' Generado por spec2code. Es una PROPUESTA del pipeline: audítala contra la spec.
+title CU-05 Eliminar personaje
+actor "Jugador" as P1
+participant "Personaje" as P2
+participant "MisionesSimuladas" as P3
+
+P1 -> P2 : Solicita eliminar personaje con identificador X.
+P2 -> P3 : Consulta si el personaje tiene misión activa.
+P3 -> P2 : Responde true/false indicando presencia de misión activa.
+P2 -> P1 : Confirma eliminación o rechaza con código RN-03 si hay misión activa.
+@enduml

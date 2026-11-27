@@ -1,0 +1,21 @@
+@startuml
+' Generado por spec2code. Es una PROPUESTA del pipeline: audítala contra la spec.
+left to right direction
+skinparam packageStyle rectangle
+actor "Jugador" as A1
+actor "Sistema de misiones (simulado)" as A2
+
+rectangle "Gestión de personajes" {
+  usecase "CU-01 Crear personaje" as CU_01
+  usecase "CU-02 Editar nombre de personaje" as CU_02
+  usecase "CU-03 Consultar datos de personaje" as CU_03
+  usecase "CU-04 Listar personajes" as CU_04
+  usecase "CU-05 Eliminar personaje" as CU_05
+}
+
+A1 --> CU_01
+A1 --> CU_02
+A1 --> CU_03
+A1 --> CU_04
+A1 --> CU_05
+@enduml

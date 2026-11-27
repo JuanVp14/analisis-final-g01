@@ -1,0 +1,23 @@
+@startuml
+' Generado por spec2code. Es una PROPUESTA del pipeline: audítala contra la spec.
+' La herencia NO se traduce a ER: decidir cómo modelarla (tabla única, por clase...) es trabajo tuyo.
+hide circle
+skinparam linetype ortho
+
+entity Personaje {
+  * identificador : int <<PK>>
+  --
+  nombre : varchar
+  clase : varchar
+  nivel : int
+  experiencia : int
+  vida : int
+  ataque : int
+  defensa : int
+}
+
+entity MisionesSimuladas {
+}
+
+Personaje ||--|| MisionesSimuladas
+@enduml

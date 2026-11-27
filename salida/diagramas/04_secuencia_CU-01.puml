@@ -1,0 +1,10 @@
+@startuml
+' Generado por spec2code. Es una PROPUESTA del pipeline: audítala contra la spec.
+title CU-01 Crear personaje
+actor "Jugador" as P1
+participant "Personaje" as P2
+
+P1 -> P2 : Solicita crear personaje con nombre 'Aragorn' y clase 'Guerrero'.
+P2 -> P1 : Confirma creación con identificador asignado y atributos iniciales (vida 120, ataque 14, defensa 12, nivel 1, experiencia 0).
+P2 -> P1 : Muestra mensaje de éxito.
+@enduml

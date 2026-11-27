@@ -1,0 +1,26 @@
+@startuml
+' Generado por spec2code. Es una PROPUESTA del pipeline: audítala contra la spec.
+skinparam classAttributeIconSize 0
+
+class Personaje {
+  - identificador : int
+  - nombre : String
+  - clase : String
+  - nivel : int
+  - experiencia : int
+  - vida : int
+  - ataque : int
+  - defensa : int
+  + crear()
+  + actualizar_nombre()
+  + obtener_datos() : String
+  + listar() : List
+  + eliminar()
+}
+
+class MisionesSimuladas {
+  + tiene_mision_activa() : boolean
+}
+
+Personaje "1" -- "1" MisionesSimuladas
+@enduml

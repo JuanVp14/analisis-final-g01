@@ -1,0 +1,10 @@
+@startuml
+' Generado por spec2code. Es una PROPUESTA del pipeline: audítala contra la spec.
+title CU-02 Editar nombre de personaje
+actor "Jugador" as P1
+participant "Personaje" as P2
+
+P1 -> P2 : Solicita cambiar el nombre del personaje con identificador X a 'Strider'.
+P2 -> P1 : Actualiza el nombre si no hay conflicto y devuelve confirmación.
+P2 -> P1 : En caso de error, devuelve código de regla incumplida (RN-01, RN-02 o RN-05).
+@enduml
