@@ -11,16 +11,17 @@ class Personaje {
   - vida : int
   - ataque : int
   - defensa : int
-  + crear()
-  + actualizar_nombre()
   + obtener_datos() : String
-  + listar() : List
-  + eliminar()
 }
 
-class MisionesSimuladas {
-  + tiene_mision_activa() : boolean
+class RegistroPersonajes {
+  + crear_personaje() : int
+  + editar_personaje()
+  + obtener_personaje() : String
+  + listar_personajes() : List
+  + eliminar_personaje()
+  + verificar_mision_activa() : boolean
 }
 
-Personaje "1" -- "1" MisionesSimuladas
+RegistroPersonajes "1" *-- "*" Personaje
 @enduml

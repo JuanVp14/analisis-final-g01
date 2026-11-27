@@ -8,7 +8,7 @@ from __future__ import annotations
 
 
 class Personaje:
-    """Personaje. Trazabilidad: RF-01, RF-02, RF-03, RF-04, RF-05, RN-01, RN-02, RN-04, RN-05."""
+    """Personaje. Trazabilidad: RF-01, RF-02, RF-03, RF-04, RF-05, RN-01, RN-02, RN-04, RN-05, RN-06."""
 
     def __init__(self, identificador: int, nombre: str, clase: str, nivel: int, experiencia: int, vida: int, ataque: int, defensa: int) -> None:
         self.identificador: int = identificador  # TODO: encapsulamiento (propiedades)
@@ -19,35 +19,38 @@ class Personaje:
         self.vida: int = vida  # TODO: encapsulamiento (propiedades)
         self.ataque: int = ataque  # TODO: encapsulamiento (propiedades)
         self.defensa: int = defensa  # TODO: encapsulamiento (propiedades)
-        self.misiones_simuladas: MisionesSimuladas | None = None  # asociacion (RN-03)
-
-    def crear(self) -> None:
-        """crear (RF-01, RN-01, RN-02, RN-04)."""
-        raise NotImplementedError("TODO: implementar Personaje.crear")
-
-    def actualizar_nombre(self) -> None:
-        """actualizar_nombre (RF-02, RN-01, RN-02, RN-05)."""
-        raise NotImplementedError("TODO: implementar Personaje.actualizar_nombre")
 
     def obtener_datos(self) -> str:
         """obtener_datos (RF-03)."""
         raise NotImplementedError("TODO: implementar Personaje.obtener_datos")
 
-    def listar(self) -> list:
-        """listar (RF-04)."""
-        raise NotImplementedError("TODO: implementar Personaje.listar")
 
-    def eliminar(self) -> None:
-        """eliminar (RF-05, RN-03)."""
-        raise NotImplementedError("TODO: implementar Personaje.eliminar")
-
-
-class MisionesSimuladas:
-    """MisionesSimuladas. Trazabilidad: RF-05, RN-03."""
+class RegistroPersonajes:
+    """RegistroPersonajes. Trazabilidad: RF-01, RF-02, RF-03, RF-04, RF-05, RN-01, RN-03, RN-04, RN-06."""
 
     def __init__(self) -> None:
-        pass
+        self.personajes: list[Personaje] = []  # composicion (RF-01, RF-02, RF-03, RF-04, RF-05)
 
-    def tiene_mision_activa(self) -> bool:
-        """tiene_mision_activa (RF-05, RN-03)."""
-        raise NotImplementedError("TODO: implementar MisionesSimuladas.tiene_mision_activa")
+    def crear_personaje(self) -> int:
+        """crear_personaje (RF-01)."""
+        raise NotImplementedError("TODO: implementar RegistroPersonajes.crear_personaje")
+
+    def editar_personaje(self) -> None:
+        """editar_personaje (RF-02)."""
+        raise NotImplementedError("TODO: implementar RegistroPersonajes.editar_personaje")
+
+    def obtener_personaje(self) -> str:
+        """obtener_personaje (RF-03)."""
+        raise NotImplementedError("TODO: implementar RegistroPersonajes.obtener_personaje")
+
+    def listar_personajes(self) -> list:
+        """listar_personajes (RF-04)."""
+        raise NotImplementedError("TODO: implementar RegistroPersonajes.listar_personajes")
+
+    def eliminar_personaje(self) -> None:
+        """eliminar_personaje (RF-05)."""
+        raise NotImplementedError("TODO: implementar RegistroPersonajes.eliminar_personaje")
+
+    def verificar_mision_activa(self) -> bool:
+        """verificar_mision_activa (RF-05, RN-03)."""
+        raise NotImplementedError("TODO: implementar RegistroPersonajes.verificar_mision_activa")

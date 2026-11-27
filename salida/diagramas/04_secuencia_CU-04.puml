@@ -2,9 +2,9 @@
 ' Generado por spec2code. Es una PROPUESTA del pipeline: audítala contra la spec.
 title CU-04 Listar personajes
 actor "Jugador" as P1
-participant "Personaje" as P2
+participant "RegistroPersonajes" as P2
 
-P1 -> P2 : Solicita listar todos los personajes, opcionalmente filtrando por clase 'Mago'.
-P2 -> P1 : Devuelve lista ordenada alfabéticamente; si hay filtro, solo los de la clase solicitada.
-P2 -> P1 : Muestra la lista (puede estar vacía).
+P1 -> P2 : Solicita listar personajes, opcionalmente con filtro de clase.
+P2 -> P2 : Aplica filtro si se indica y ordena alfabéticamente sin distinción de mayúsculas.
+P2 -> P1 : Devuelve la lista resultante.
 @enduml

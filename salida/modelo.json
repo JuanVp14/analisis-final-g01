@@ -2,32 +2,20 @@
   "modulo": "Gestión de personajes",
   "actores": [
     {
-      "req_ids": [
-        "RF-01",
-        "RF-02",
-        "RF-03",
-        "RF-04",
-        "RF-05"
-      ],
+      "req_ids": [],
       "nombre": "Jugador",
-      "descripcion": "Persona que usa el sistema de consola para crear, consultar, editar y eliminar los personajes."
+      "descripcion": ""
     },
     {
-      "req_ids": [
-        "RF-05",
-        "RN-03"
-      ],
+      "req_ids": [],
       "nombre": "Sistema de misiones (simulado)",
-      "descripcion": "Origen simulado del dato \"tiene misión activa\" de cada personaje; no requiere integración real con otro módulo."
+      "descripcion": ""
     }
   ],
   "casos_uso": [
     {
       "req_ids": [
-        "RF-01",
-        "RN-01",
-        "RN-02",
-        "RN-04"
+        "RF-01"
       ],
       "id": "CU-01",
       "nombre": "Crear personaje",
@@ -40,13 +28,10 @@
     },
     {
       "req_ids": [
-        "RF-02",
-        "RN-01",
-        "RN-02",
-        "RN-05"
+        "RF-02"
       ],
       "id": "CU-02",
-      "nombre": "Editar nombre de personaje",
+      "nombre": "Editar personaje",
       "actores": [
         "Jugador"
       ],
@@ -59,7 +44,7 @@
         "RF-03"
       ],
       "id": "CU-03",
-      "nombre": "Consultar datos de personaje",
+      "nombre": "Consultar personaje",
       "actores": [
         "Jugador"
       ],
@@ -82,13 +67,13 @@
     },
     {
       "req_ids": [
-        "RF-05",
-        "RN-03"
+        "RF-05"
       ],
       "id": "CU-05",
       "nombre": "Eliminar personaje",
       "actores": [
-        "Jugador"
+        "Jugador",
+        "Sistema de misiones (simulado)"
       ],
       "descripcion": "",
       "incluye": [],
@@ -106,7 +91,8 @@
         "RN-01",
         "RN-02",
         "RN-04",
-        "RN-05"
+        "RN-05",
+        "RN-06"
       ],
       "nombre": "Personaje",
       "es_abstracta": false,
@@ -156,23 +142,44 @@
       "metodos": [
         {
           "req_ids": [
-            "RF-01",
-            "RN-01",
-            "RN-02",
-            "RN-04"
+            "RF-03"
           ],
-          "nombre": "crear",
+          "nombre": "obtener_datos",
           "descripcion": "",
-          "retorno": "ninguno"
+          "retorno": "texto"
+        }
+      ]
+    },
+    {
+      "req_ids": [
+        "RF-01",
+        "RF-02",
+        "RF-03",
+        "RF-04",
+        "RF-05",
+        "RN-01",
+        "RN-03",
+        "RN-04",
+        "RN-06"
+      ],
+      "nombre": "RegistroPersonajes",
+      "es_abstracta": false,
+      "hereda_de": null,
+      "atributos": [],
+      "metodos": [
+        {
+          "req_ids": [
+            "RF-01"
+          ],
+          "nombre": "crear_personaje",
+          "descripcion": "",
+          "retorno": "entero"
         },
         {
           "req_ids": [
-            "RF-02",
-            "RN-01",
-            "RN-02",
-            "RN-05"
+            "RF-02"
           ],
-          "nombre": "actualizar_nombre",
+          "nombre": "editar_personaje",
           "descripcion": "",
           "retorno": "ninguno"
         },
@@ -180,7 +187,7 @@
           "req_ids": [
             "RF-03"
           ],
-          "nombre": "obtener_datos",
+          "nombre": "obtener_personaje",
           "descripcion": "",
           "retorno": "texto"
         },
@@ -188,37 +195,24 @@
           "req_ids": [
             "RF-04"
           ],
-          "nombre": "listar",
+          "nombre": "listar_personajes",
           "descripcion": "",
           "retorno": "lista"
+        },
+        {
+          "req_ids": [
+            "RF-05"
+          ],
+          "nombre": "eliminar_personaje",
+          "descripcion": "",
+          "retorno": "ninguno"
         },
         {
           "req_ids": [
             "RF-05",
             "RN-03"
           ],
-          "nombre": "eliminar",
-          "descripcion": "",
-          "retorno": "ninguno"
-        }
-      ]
-    },
-    {
-      "req_ids": [
-        "RF-05",
-        "RN-03"
-      ],
-      "nombre": "MisionesSimuladas",
-      "es_abstracta": false,
-      "hereda_de": null,
-      "atributos": [],
-      "metodos": [
-        {
-          "req_ids": [
-            "RF-05",
-            "RN-03"
-          ],
-          "nombre": "tiene_mision_activa",
+          "nombre": "verificar_mision_activa",
           "descripcion": "",
           "retorno": "booleano"
         }
@@ -228,13 +222,17 @@
   "relaciones": [
     {
       "req_ids": [
-        "RN-03"
+        "RF-01",
+        "RF-02",
+        "RF-03",
+        "RF-04",
+        "RF-05"
       ],
-      "desde": "Personaje",
-      "hasta": "MisionesSimuladas",
-      "tipo": "asociacion",
+      "desde": "RegistroPersonajes",
+      "hasta": "Personaje",
+      "tipo": "composicion",
       "multiplicidad_desde": "1",
-      "multiplicidad_hasta": "1",
+      "multiplicidad_hasta": "*",
       "etiqueta": ""
     }
   ],
@@ -247,18 +245,18 @@
       "mensajes": [
         {
           "de": "Jugador",
-          "a": "Personaje",
-          "texto": "Solicita crear personaje con nombre 'Aragorn' y clase 'Guerrero'."
+          "a": "RegistroPersonajes",
+          "texto": "Solicita crear personaje indicando nombre y clase."
         },
         {
-          "de": "Personaje",
-          "a": "Jugador",
-          "texto": "Confirma creación con identificador asignado y atributos iniciales (vida 120, ataque 14, defensa 12, nivel 1, experiencia 0)."
+          "de": "RegistroPersonajes",
+          "a": "RegistroPersonajes",
+          "texto": "Valida nombre (RN-01, RN-02) y clase (RN-04), asigna identificador y atributos iniciales."
         },
         {
-          "de": "Personaje",
+          "de": "RegistroPersonajes",
           "a": "Jugador",
-          "texto": "Muestra mensaje de éxito."
+          "texto": "Devuelve el identificador asignado y confirma la creación."
         }
       ]
     },
@@ -270,18 +268,18 @@
       "mensajes": [
         {
           "de": "Jugador",
-          "a": "Personaje",
-          "texto": "Solicita cambiar el nombre del personaje con identificador X a 'Strider'."
+          "a": "RegistroPersonajes",
+          "texto": "Solicita editar el nombre del personaje indicando identificador y nuevo nombre."
         },
         {
-          "de": "Personaje",
-          "a": "Jugador",
-          "texto": "Actualiza el nombre si no hay conflicto y devuelve confirmación."
+          "de": "RegistroPersonajes",
+          "a": "RegistroPersonajes",
+          "texto": "Valida existencia del identificador (RN-06), unicidad del nuevo nombre (RN-01) y formato (RN-02)."
         },
         {
-          "de": "Personaje",
+          "de": "RegistroPersonajes",
           "a": "Jugador",
-          "texto": "En caso de error, devuelve código de regla incumplida (RN-01, RN-02 o RN-05)."
+          "texto": "Confirma el cambio de nombre."
         }
       ]
     },
@@ -293,18 +291,18 @@
       "mensajes": [
         {
           "de": "Jugador",
-          "a": "Personaje",
-          "texto": "Solicita datos del personaje con identificador X."
+          "a": "RegistroPersonajes",
+          "texto": "Solicita los datos del personaje por identificador."
         },
         {
-          "de": "Personaje",
-          "a": "Jugador",
-          "texto": "Devuelve identificador, nombre, clase, nivel, experiencia, vida, ataque y defensa."
+          "de": "RegistroPersonajes",
+          "a": "RegistroPersonajes",
+          "texto": "Valida existencia del identificador (RN-06)."
         },
         {
-          "de": "Personaje",
+          "de": "RegistroPersonajes",
           "a": "Jugador",
-          "texto": "Muestra los datos al jugador."
+          "texto": "Devuelve texto con todos los atributos del personaje."
         }
       ]
     },
@@ -316,18 +314,18 @@
       "mensajes": [
         {
           "de": "Jugador",
-          "a": "Personaje",
-          "texto": "Solicita listar todos los personajes, opcionalmente filtrando por clase 'Mago'."
+          "a": "RegistroPersonajes",
+          "texto": "Solicita listar personajes, opcionalmente con filtro de clase."
         },
         {
-          "de": "Personaje",
-          "a": "Jugador",
-          "texto": "Devuelve lista ordenada alfabéticamente; si hay filtro, solo los de la clase solicitada."
+          "de": "RegistroPersonajes",
+          "a": "RegistroPersonajes",
+          "texto": "Aplica filtro si se indica y ordena alfabéticamente sin distinción de mayúsculas."
         },
         {
-          "de": "Personaje",
+          "de": "RegistroPersonajes",
           "a": "Jugador",
-          "texto": "Muestra la lista (puede estar vacía)."
+          "texto": "Devuelve la lista resultante."
         }
       ]
     },
@@ -339,23 +337,23 @@
       "mensajes": [
         {
           "de": "Jugador",
-          "a": "Personaje",
-          "texto": "Solicita eliminar personaje con identificador X."
+          "a": "RegistroPersonajes",
+          "texto": "Solicita eliminar personaje indicando identificador."
         },
         {
-          "de": "Personaje",
-          "a": "MisionesSimuladas",
-          "texto": "Consulta si el personaje tiene misión activa."
+          "de": "RegistroPersonajes",
+          "a": "Sistema de misiones (simulado)",
+          "texto": "Pregunta si el personaje tiene misión activa."
         },
         {
-          "de": "MisionesSimuladas",
-          "a": "Personaje",
-          "texto": "Responde true/false indicando presencia de misión activa."
+          "de": "Sistema de misiones (simulado)",
+          "a": "RegistroPersonajes",
+          "texto": "Responde sí o no."
         },
         {
-          "de": "Personaje",
+          "de": "RegistroPersonajes",
           "a": "Jugador",
-          "texto": "Confirma eliminación o rechaza con código RN-03 si hay misión activa."
+          "texto": "Si no tiene misión activa, elimina el personaje y confirma; si tiene misión activa, informa rechazo por RN-03."
         }
       ]
     }

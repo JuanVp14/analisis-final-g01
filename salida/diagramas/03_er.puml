@@ -16,8 +16,8 @@ entity Personaje {
   defensa : int
 }
 
-entity MisionesSimuladas {
+entity RegistroPersonajes {
 }
 
-Personaje ||--|| MisionesSimuladas
+RegistroPersonajes ||--o{ Personaje
 @enduml
